@@ -1,16 +1,4 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import {
-  Sparkles,
-  CheckCircle2,
-  TrendingUp,
-  Headphones,
-  BookOpen,
-  PenTool,
-  Mic,
-  ShieldCheck,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Sparkles } from "lucide-react";
 import { useMicroTilt } from "@/hooks/useMicroTilt";
 
 export function ArisBentoGrid() {
@@ -110,99 +98,6 @@ export function ArisBentoGrid() {
           </div>
         </div>
 
-        {/* ========================================================================= */}
-        {/* CARD 2 (Col 6): 100% EVIDENCE-BASED (BẰNG CHỨNG HỌC TẬP)                  */}
-        {/* ========================================================================= */}
-        <div className="md:col-span-1 lg:col-span-6 rounded-3xl bg-white p-6 sm:p-8 border border-black/[0.06] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.07)] transition-all duration-300 flex flex-col justify-between overflow-hidden">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-black uppercase tracking-wider border border-emerald-200/60">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Evidence-Based</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-black text-[#1d1d1f] tracking-tight">
-              100% Bằng Chứng Học Thuật
-            </h3>
-            <p className="text-[#86868b] text-sm leading-relaxed">
-              Mọi bài làm, bản nháp, file thu âm và lịch sử sửa bài được số hóa nguyên trạng trên Academic Record™. Tiến bộ được đo lường bằng dữ liệu thực tế, không qua lời khen đãi bôi.
-            </p>
-          </div>
-
-          {/* Big Number & Micro Metrics */}
-          <div className="my-6 grid grid-cols-2 gap-4">
-            <div className="p-4 rounded-2xl bg-[#FBFBFD] border border-black/[0.04] space-y-1">
-              <div className="text-3xl sm:text-4xl font-black text-[#1d1d1f] tracking-tight">
-                100%
-              </div>
-              <div className="text-xs font-bold text-[#86868b]">Lưu trữ bài làm gốc</div>
-              <p className="text-[11px] text-slate-500">Đối chiếu sự tiến bộ sau mỗi 4 tuần</p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-[#FBFBFD] border border-black/[0.04] space-y-1">
-              <div className="text-3xl sm:text-4xl font-black text-brand-red tracking-tight">
-                2 Lần
-              </div>
-              <div className="text-xs font-bold text-[#86868b]">Vòng lặp Re-attempt</div>
-              <p className="text-[11px] text-slate-500">Bắt buộc sửa bài trước khi qua bài mới</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-            <span>Phụ huynh &amp; học viên theo dõi tiến độ minh bạch từng buổi học.</span>
-          </div>
-        </div>
-
-        {/* ========================================================================= */}
-        {/* CARD 3 (Col 6): 4 KHÔNG GIAN THI & HỌC KHÔNG XAO NHÃNG                   */}
-        {/* ========================================================================= */}
-        <div className="md:col-span-1 lg:col-span-6 rounded-3xl bg-white p-6 sm:p-8 border border-black/[0.06] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.07)] transition-all duration-300 flex flex-col justify-between overflow-hidden">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-black uppercase tracking-wider border border-indigo-200/60">
-              <TrendingUp className="h-3.5 w-3.5" />
-              <span>Phòng Thi Chuẩn Hóa</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-black text-[#1d1d1f] tracking-tight">
-              4 Không Gian Không Xao Nhãng
-            </h3>
-            <p className="text-[#86868b] text-sm leading-relaxed">
-              Giao diện làm bài mô phỏng 100% kỳ thi IELTS trên máy tính của British Council và IDP. Rèn luyện phản xạ và tâm lý phòng thi thực chiến từ ngày đầu.
-            </p>
-          </div>
-
-          {/* 4 Skill Capsules */}
-          <div className="my-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {[
-              { label: "Listening", icon: Headphones, color: "text-blue-600", bg: "bg-blue-50" },
-              { label: "Reading", icon: BookOpen, color: "text-emerald-600", bg: "bg-emerald-50" },
-              { label: "Writing", icon: PenTool, color: "text-amber-600", bg: "bg-amber-50" },
-              { label: "Speaking", icon: Mic, color: "text-rose-600", bg: "bg-rose-50" },
-            ].map((skill, idx) => {
-              const Icon = skill.icon;
-              return (
-                <div
-                  key={idx}
-                  className="p-3.5 rounded-2xl bg-[#FBFBFD] border border-black/[0.04] text-center space-y-2 flex flex-col items-center justify-center hover:border-black/15 transition-all"
-                >
-                  <div className={`w-9 h-9 rounded-xl ${skill.bg} ${skill.color} flex items-center justify-center`}>
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <span className="text-xs font-bold text-[#1d1d1f]">{skill.label}</span>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center justify-between pt-2">
-            <span className="text-xs text-slate-500 font-medium">Bảo vệ bản nháp tự động từng phím gõ</span>
-            <Button
-              size="sm"
-              asChild
-              className="rounded-full bg-brand-blue hover:bg-brand-blue-hover text-white text-xs font-bold px-4 shadow-2xs"
-            >
-              <Link to="/assessment">Thi Thử Ngay</Link>
-            </Button>
-          </div>
-        </div>
       </div>
     </div>
   );

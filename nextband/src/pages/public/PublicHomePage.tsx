@@ -38,7 +38,7 @@ export default function PublicHomePage() {
     <div className="flex flex-col bg-[#FBF9F5]">
       <SEO
         title="Nextband — Học Tiếng Anh Từ Bản Chất"
-        description="ARIS — Học tiếng Anh từ bản chất. Không học mẹo. Không học thuộc bài mẫu. Định vị chính xác năng lực và bóc tách từng lỗi sai để đạt điểm IELTS mong muốn."
+        description="ARIS — Học tiếng Anh từ bản chất. Nhìn thế giới qua lăng kính của người bản xứ. Định vị chính xác năng lực và bóc tách từng lỗi sai để đạt điểm IELTS mong muốn."
       />
 
       {/* ========================================================================= */}
@@ -68,22 +68,27 @@ export default function PublicHomePage() {
             <div className="lg:col-span-7 space-y-7 text-left">
               <div
                 className="aris-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-red-soft text-brand-red border border-brand-red/20 text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-xs"
-                style={{ animationDelay: "0ms" }}
+                style={{ animationDelay: "80ms" }}
               >
                 <GraduationCap className="h-4 w-4" />
                 <span>NextBand • Nền Tảng Học Thuật ARIS</span>
               </div>
 
-              <h1
-                className="aris-enter text-4xl sm:text-5xl lg:text-6xl xl:text-[62px] font-black text-foreground tracking-tight leading-[1.12]"
-                style={{ animationDelay: "100ms" }}
-              >
-                Học tiếng Anh{" "}
-                <span className="relative inline-block px-1.5 -mx-1">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[62px] font-black text-foreground tracking-tight leading-[1.12]">
+                <span
+                  className="aris-enter inline-block"
+                  style={{ animationDelay: "240ms" }}
+                >
+                  Học tiếng Anh{" "}
+                </span>
+                <span
+                  className="aris-enter relative inline-block px-1.5 -mx-1"
+                  style={{ animationDelay: "460ms" }}
+                >
                   <span
                     aria-hidden="true"
                     className="aris-brush-highlight absolute inset-x-0 bottom-1 top-2 bg-brand-red/10 border-b-[3px] border-brand-red/60 rounded-md -rotate-[0.6deg] pointer-events-none"
-                    style={{ animationDelay: "280ms" }}
+                    style={{ animationDelay: "720ms" }}
                   />
                   <AcademicPhrase
                     text="từ bản chất!"
@@ -91,27 +96,28 @@ export default function PublicHomePage() {
                   />
                 </span>
                 <br />
-                <span className="text-[#002147] block mt-2">
-                  Không học mẹo. Không học thuộc bài mẫu.
+                <span
+                  className="aris-enter text-[#002147] block mt-2"
+                  style={{ animationDelay: "760ms" }}
+                >
+                  Nhìn thế giới qua lăng kính của người bản xứ.
                 </span>
               </h1>
 
               <p
                 className="aris-enter text-lg sm:text-xl lg:text-[22px] text-foreground/85 font-normal leading-relaxed max-w-2xl"
-                style={{ animationDelay: "210ms" }}
+                style={{ animationDelay: "1080ms" }}
               >
                 Chỉ cần bạn kiên trì đi đúng phương pháp, ARIS đã chuẩn bị sẵn hệ thống định vị năng lực, bóc tách từng lỗi sai và lộ trình cá nhân hóa để bạn tự tin chinh phục band điểm mơ ước.
               </p>
 
               {/* Action Buttons */}
-              <div
-                className="aris-enter pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto"
-                style={{ animationDelay: "320ms" }}
-              >
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
                 <Button
                   size="lg"
                   onClick={() => navigate("/assessment")}
-                  className="w-full sm:w-auto rounded-2xl px-6 sm:px-8 h-auto min-h-14 py-3 sm:py-0 font-extrabold text-base sm:text-lg bg-brand-red hover:bg-brand-red-hover text-brand-red-foreground shadow-lg shadow-brand-red/20 gap-2.5 whitespace-normal text-center transition-all"
+                  style={{ animationDelay: "1340ms" }}
+                  className="aris-enter w-full sm:w-auto rounded-2xl px-6 sm:px-8 h-auto min-h-14 py-3 sm:py-0 font-extrabold text-base sm:text-lg bg-brand-red hover:bg-brand-red-hover text-brand-red-foreground shadow-lg shadow-brand-red/20 gap-2.5 whitespace-normal text-center transition-all"
                 >
                   <span>Đánh giá năng lực miễn phí</span>
                   <ArrowRight className="h-5 w-5 shrink-0" />
@@ -121,26 +127,33 @@ export default function PublicHomePage() {
                   size="lg"
                   variant="outline"
                   onClick={() => navigate("/academic-system")}
-                  className="w-full sm:w-auto rounded-2xl px-6 sm:px-8 h-auto min-h-14 py-3 sm:py-0 font-bold text-base sm:text-lg border-2 border-[#002147]/20 bg-background/80 hover:bg-[#002147]/5 text-foreground whitespace-normal text-center shadow-xs"
+                  style={{ animationDelay: "1480ms" }}
+                  className="aris-enter w-full sm:w-auto rounded-2xl px-6 sm:px-8 h-auto min-h-14 py-3 sm:py-0 font-bold text-base sm:text-lg border-2 border-[#002147]/20 bg-background/80 hover:bg-[#002147]/5 text-foreground whitespace-normal text-center shadow-xs"
                 >
                   Khám phá hệ thống học thuật
                 </Button>
               </div>
 
               {/* Trust Indicators */}
-              <div
-                className="aris-enter pt-7 border-t border-border/80 flex flex-wrap items-center gap-6 sm:gap-8 text-sm sm:text-base text-foreground/80 font-bold"
-                style={{ animationDelay: "420ms" }}
-              >
-                <span className="flex items-center gap-2">
+              <div className="pt-7 border-t border-border/80 flex flex-wrap items-center gap-6 sm:gap-8 text-sm sm:text-base text-foreground/80 font-bold">
+                <span
+                  className="aris-enter flex items-center gap-2"
+                  style={{ animationDelay: "1640ms" }}
+                >
                   <CheckCircle2 className="h-5 w-5 text-success" />
                   Giảng viên có chứng chỉ chuyên môn
                 </span>
-                <span className="flex items-center gap-2">
+                <span
+                  className="aris-enter flex items-center gap-2"
+                  style={{ animationDelay: "1760ms" }}
+                >
                   <CheckCircle2 className="h-5 w-5 text-success" />
                   Lộ trình cá nhân hóa
                 </span>
-                <span className="flex items-center gap-2">
+                <span
+                  className="aris-enter flex items-center gap-2"
+                  style={{ animationDelay: "1880ms" }}
+                >
                   <Users className="h-5 w-5 text-success" />
                   Học cùng lớp — thi đua cùng tiến
                 </span>
@@ -150,7 +163,7 @@ export default function PublicHomePage() {
             {/* Right: Interactive Diagnostic Hook Sandbox */}
             <div
               className="lg:col-span-5 relative aris-enter-right"
-              style={{ animationDelay: "220ms" }}
+              style={{ animationDelay: "600ms" }}
             >
               <HeroDiagnosticHook onStartFullAssessment={() => navigate("/assessment")} />
             </div>
