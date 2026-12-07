@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { SectionContainer } from "@/components/public/SectionContainer";
 import { AcademicRankSystem } from "@/components/public/AcademicRankSystem";
@@ -31,8 +31,154 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const HERO_LINE1_PREFIX = "Học tiếng Anh ";
+const HERO_LINE1_ACCENT = "từ bản chất!";
+const HERO_LINE2_WORDS = [
+  "Nhìn",
+  "thế",
+  "giới",
+  "qua",
+  "lăng",
+  "kính",
+  "của",
+  "người",
+  "bản",
+  "xứ.",
+];
+
+const MARQUEE_ITEMS = [
+  "✨ Chẩn đoán năng lực IELTS 4 kỹ năng miễn phí",
+  "🎯 Chấm chữa Line-by-line bóc tách từng lỗi sai",
+  "🔥 Học tiếng Anh từ bản chất — Nhìn thế giới qua lăng kính của người bản xứ",
+  "🚀 Lộ trình cá nhân hóa chuẩn khung ARIS-7",
+];
+
+function RevealOnScroll({
+  children,
+  className = "",
+  delayMs = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delayMs?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delayMs}ms` }}
+      className={cn(
+        "transition-all duration-700 ease-out will-change-transform",
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-7",
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
 export default function PublicHomePage() {
   const navigate = useNavigate();
+
+  const [prefixCount, setPrefixCount] = useState(0);
+  const [accentCount, setAccentCount] = useState(0);
+  const [highlightReady, setHighlightReady] = useState(false);
+  const [assembleKey, setAssembleKey] = useState(0);
+  const [showLine2, setShowLine2] = useState(false);
+  const [isTyping, setIsTyping] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setPrefixCount(HERO_LINE1_PREFIX.length);
+      setAccentCount(HERO_LINE1_ACCENT.length);
+      setHighlightReady(true);
+      setShowLine2(true);
+      setIsTyping(false);
+      return;
+    }
+
+    let cancelled = false;
+    const timers: number[] = [];
+
+    const runSequence = () => {
+      if (cancelled) return;
+      setPrefixCount(0);
+      setAccentCount(0);
+      setHighlightReady(false);
+      setShowLine2(false);
+      setIsTyping(true);
+      setAssembleKey((k) => k + 1);
+
+      let elapsed = 120;
+      for (let i = 1; i <= HERO_LINE1_PREFIX.length; i++) {
+        const count = i;
+        timers.push(
+          window.setTimeout(() => {
+            if (!cancelled) setPrefixCount(count);
+          }, elapsed)
+        );
+        elapsed += 30;
+      }
+
+      elapsed += 70;
+      for (let i = 1; i <= HERO_LINE1_ACCENT.length; i++) {
+        const count = i;
+        timers.push(
+          window.setTimeout(() => {
+            if (!cancelled) setAccentCount(count);
+          }, elapsed)
+        );
+        elapsed += 34;
+      }
+
+      timers.push(
+        window.setTimeout(() => {
+          if (!cancelled) {
+            setHighlightReady(true);
+            setShowLine2(true);
+            setIsTyping(false);
+          }
+        }, elapsed + 80)
+      );
+
+      // Replay subtle typewriter + highlight cycle to keep the hero alive
+      timers.push(
+        window.setTimeout(() => {
+          if (!cancelled) runSequence();
+        }, elapsed + 7800)
+      );
+    };
+
+    runSequence();
+
+    return () => {
+      cancelled = true;
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
 
   return (
     <div className="flex flex-col bg-[#FBF9F5]">
@@ -41,11 +187,23 @@ export default function PublicHomePage() {
         description="ARIS — Học tiếng Anh từ bản chất. Nhìn thế giới qua lăng kính của người bản xứ. Định vị chính xác năng lực và bóc tách từng lỗi sai để đạt điểm IELTS mong muốn."
       />
 
+      {/* Live Scrolling Academic Ticker */}
+      <div className="w-full bg-[#002147] text-white/95 py-2 overflow-hidden border-b border-white/10 select-none">
+        <div className="aris-marquee-track text-xs sm:text-[13px] font-semibold tracking-wide">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <span key={idx} className="inline-flex items-center gap-6 px-6 whitespace-nowrap">
+              <span>{item}</span>
+              <span className="text-white/30">•</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* ========================================================================= */}
       {/* SECTION 1: HERO SECTION                                                   */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-border/80 bg-[radial-gradient(ellipse_at_top_right,rgba(0,33,71,0.07)_0%,transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(220,38,38,0.05)_0%,transparent_45%)]">
-        {/* Soft Ambient Blur Spots & Minimal Academic Accents */}
+      <section className="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-28 border-b border-border/80 bg-[radial-gradient(ellipse_at_top_right,rgba(0,33,71,0.07)_0%,transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(220,38,38,0.05)_0%,transparent_45%)]">
+        {/* Soft Ambient Blur Spots & Floating Academic Accents */}
         <div className="absolute top-10 right-10 w-96 h-96 bg-brand-blue/5 rounded-full blur-3xl pointer-events-none aris-ambient-float" />
         <div
           className="absolute bottom-10 left-10 w-80 h-80 bg-brand-red/5 rounded-full blur-3xl pointer-events-none aris-ambient-float"
@@ -53,13 +211,23 @@ export default function PublicHomePage() {
         />
         <div
           aria-hidden="true"
-          className="hidden sm:block absolute top-16 left-[14%] w-2.5 h-2.5 rounded-full bg-brand-red/20 pointer-events-none aris-ambient-float"
-          style={{ animationDelay: "1s" }}
+          className="hidden sm:block absolute top-14 left-[12%] w-3.5 h-2 rounded-full bg-brand-red/30 pointer-events-none aris-ambient-float"
+          style={{ animationDelay: "0.6s" }}
         />
         <div
           aria-hidden="true"
-          className="hidden sm:block absolute bottom-20 right-[42%] w-2 h-2 rounded-full bg-brand-blue/25 pointer-events-none aris-ambient-float"
-          style={{ animationDelay: "3.2s" }}
+          className="hidden sm:block absolute top-28 right-[46%] w-3 h-3 rounded-md rotate-12 bg-brand-blue/20 pointer-events-none aris-float-reverse"
+          style={{ animationDelay: "1.4s" }}
+        />
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute bottom-20 right-[42%] w-2.5 h-2.5 rounded-full bg-amber-500/30 pointer-events-none aris-ambient-float"
+          style={{ animationDelay: "2.2s" }}
+        />
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute bottom-28 left-[45%] w-4 h-2 rounded-full bg-emerald-500/25 pointer-events-none aris-float-reverse"
+          style={{ animationDelay: "3.1s" }}
         />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
@@ -74,39 +242,60 @@ export default function PublicHomePage() {
                 <span>NextBand • Nền Tảng Học Thuật ARIS</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[62px] font-black text-foreground tracking-tight leading-[1.12]">
-                <span
-                  className="aris-enter inline-block"
-                  style={{ animationDelay: "240ms" }}
-                >
-                  Học tiếng Anh{" "}
+              <h1 className="relative text-4xl sm:text-5xl lg:text-6xl xl:text-[62px] font-black text-foreground tracking-tight leading-[1.14]">
+                {/* Invisible ghost layout to prevent any CLS during typewriter / assembly */}
+                <span aria-hidden="true" className="opacity-0 pointer-events-none select-none block">
+                  {HERO_LINE1_PREFIX}
+                  <span className="inline-block px-2 -mx-1">{HERO_LINE1_ACCENT}</span>
+                  <br />
+                  <span className="block mt-2">
+                    {HERO_LINE2_WORDS.join(" ")}
+                  </span>
                 </span>
-                <span
-                  className="aris-enter relative inline-block px-1.5 -mx-1"
-                  style={{ animationDelay: "460ms" }}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="aris-brush-highlight absolute inset-x-0 bottom-1 top-2 bg-brand-red/10 border-b-[3px] border-brand-red/60 rounded-md -rotate-[0.6deg] pointer-events-none"
-                    style={{ animationDelay: "720ms" }}
-                  />
-                  <AcademicPhrase
-                    text="từ bản chất!"
-                    className="relative z-10 font-montserrat font-black tracking-normal inline-block"
-                  />
-                </span>
-                <br />
-                <span
-                  className="aris-enter text-[#002147] block mt-2"
-                  style={{ animationDelay: "760ms" }}
-                >
-                  Nhìn thế giới qua lăng kính của người bản xứ.
+
+                {/* Live Animated Overlay */}
+                <span className="absolute inset-0 block">
+                  <span>{HERO_LINE1_PREFIX.slice(0, prefixCount)}</span>
+                  {prefixCount >= HERO_LINE1_PREFIX.length && (
+                    <span className="relative inline-block px-2 -mx-1">
+                      {highlightReady && (
+                        <span
+                          aria-hidden="true"
+                          className="aris-brush-highlight absolute inset-x-0 bottom-0.5 top-1.5 bg-gradient-to-r from-brand-red/18 via-orange-500/15 to-brand-red/18 border-b-[4px] border-brand-red rounded-lg -rotate-[0.6deg] pointer-events-none shadow-xs"
+                        />
+                      )}
+                      <AcademicPhrase
+                        text={HERO_LINE1_ACCENT.slice(0, accentCount)}
+                        className="relative z-10 font-montserrat font-black tracking-normal inline-block"
+                      />
+                    </span>
+                  )}
+                  {isTyping && (
+                    <span
+                      aria-hidden="true"
+                      className="aris-cursor-blink inline-block w-[3px] h-[0.88em] bg-brand-red align-middle ml-1 rounded-full"
+                    />
+                  )}
+                  <br />
+                  {showLine2 && (
+                    <span key={assembleKey} className="text-[#002147] block mt-2">
+                      {HERO_LINE2_WORDS.map((word, idx) => (
+                        <span
+                          key={idx}
+                          className="aris-word-assemble mr-[0.26em] last:mr-0"
+                          style={{ animationDelay: `${idx * 65}ms` }}
+                        >
+                          {word}
+                        </span>
+                      ))}
+                    </span>
+                  )}
                 </span>
               </h1>
 
               <p
                 className="aris-enter text-lg sm:text-xl lg:text-[22px] text-foreground/85 font-normal leading-relaxed max-w-2xl"
-                style={{ animationDelay: "1080ms" }}
+                style={{ animationDelay: "1050ms" }}
               >
                 Chỉ cần bạn kiên trì đi đúng phương pháp, ARIS đã chuẩn bị sẵn hệ thống định vị năng lực, bóc tách từng lỗi sai và lộ trình cá nhân hóa để bạn tự tin chinh phục band điểm mơ ước.
               </p>
@@ -116,8 +305,8 @@ export default function PublicHomePage() {
                 <Button
                   size="lg"
                   onClick={() => navigate("/assessment")}
-                  style={{ animationDelay: "1340ms" }}
-                  className="aris-enter w-full sm:w-auto rounded-2xl px-6 sm:px-8 h-auto min-h-14 py-3 sm:py-0 font-extrabold text-base sm:text-lg bg-brand-red hover:bg-brand-red-hover text-brand-red-foreground shadow-lg shadow-brand-red/20 gap-2.5 whitespace-normal text-center transition-all"
+                  style={{ animationDelay: "1250ms" }}
+                  className="aris-enter w-full sm:w-auto rounded-2xl px-6 sm:px-8 h-auto min-h-14 py-3 sm:py-0 font-extrabold text-base sm:text-lg bg-brand-red hover:bg-brand-red-hover text-brand-red-foreground shadow-lg shadow-brand-red/20 gap-2.5 whitespace-normal text-center transition-all hover:scale-[1.02]"
                 >
                   <span>Đánh giá năng lực miễn phí</span>
                   <ArrowRight className="h-5 w-5 shrink-0" />
@@ -127,8 +316,8 @@ export default function PublicHomePage() {
                   size="lg"
                   variant="outline"
                   onClick={() => navigate("/academic-system")}
-                  style={{ animationDelay: "1480ms" }}
-                  className="aris-enter w-full sm:w-auto rounded-2xl px-6 sm:px-8 h-auto min-h-14 py-3 sm:py-0 font-bold text-base sm:text-lg border-2 border-[#002147]/20 bg-background/80 hover:bg-[#002147]/5 text-foreground whitespace-normal text-center shadow-xs"
+                  style={{ animationDelay: "1390ms" }}
+                  className="aris-enter w-full sm:w-auto rounded-2xl px-6 sm:px-8 h-auto min-h-14 py-3 sm:py-0 font-bold text-base sm:text-lg border-2 border-[#002147]/20 bg-background/80 hover:bg-[#002147]/5 text-foreground whitespace-normal text-center shadow-xs transition-all hover:scale-[1.02]"
                 >
                   Khám phá hệ thống học thuật
                 </Button>
@@ -138,21 +327,21 @@ export default function PublicHomePage() {
               <div className="pt-7 border-t border-border/80 flex flex-wrap items-center gap-6 sm:gap-8 text-sm sm:text-base text-foreground/80 font-bold">
                 <span
                   className="aris-enter flex items-center gap-2"
-                  style={{ animationDelay: "1640ms" }}
+                  style={{ animationDelay: "1520ms" }}
                 >
                   <CheckCircle2 className="h-5 w-5 text-success" />
                   Giảng viên có chứng chỉ chuyên môn
                 </span>
                 <span
                   className="aris-enter flex items-center gap-2"
-                  style={{ animationDelay: "1760ms" }}
+                  style={{ animationDelay: "1640ms" }}
                 >
                   <CheckCircle2 className="h-5 w-5 text-success" />
                   Lộ trình cá nhân hóa
                 </span>
                 <span
                   className="aris-enter flex items-center gap-2"
-                  style={{ animationDelay: "1880ms" }}
+                  style={{ animationDelay: "1760ms" }}
                 >
                   <Users className="h-5 w-5 text-success" />
                   Học cùng lớp — thi đua cùng tiến
@@ -163,7 +352,7 @@ export default function PublicHomePage() {
             {/* Right: Interactive Diagnostic Hook Sandbox */}
             <div
               className="lg:col-span-5 relative aris-enter-right"
-              style={{ animationDelay: "600ms" }}
+              style={{ animationDelay: "420ms" }}
             >
               <HeroDiagnosticHook onStartFullAssessment={() => navigate("/assessment")} />
             </div>
@@ -180,10 +369,12 @@ export default function PublicHomePage() {
         description="Giải 100 bộ đề không bằng sửa đúng một lỗ hổng tư duy. ARIS bóc tách chính xác vì sao bạn sai trước khi dạy bạn cách làm đúng."
         background="muted"
       >
-        <ArisBentoGrid />
+        <RevealOnScroll>
+          <ArisBentoGrid />
+        </RevealOnScroll>
 
         {/* Flat 3-Step Methodology Workflow: Đo lường đầu vào → Học bản chất cấu trúc → Sửa lỗi 1:1 từng câu */}
-        <div className="mt-12 pt-10 border-t border-border/70">
+        <RevealOnScroll delayMs={120} className="mt-12 pt-10 border-t border-border/70">
           <div className="text-center space-y-2 mb-8">
             <span className="text-xs font-mono uppercase tracking-widest text-brand-blue font-extrabold">
               Quy Trình Tinh Gọn
@@ -242,7 +433,7 @@ export default function PublicHomePage() {
               </p>
             </div>
           </div>
-        </div>
+        </RevealOnScroll>
       </SectionContainer>
 
 
